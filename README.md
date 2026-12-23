@@ -2,6 +2,8 @@
 
 A walkable Kyoto-contemporary house inside a village-style walled compound: architecture and grounds built with Blender Python, furniture generated with Tripo MCP.
 
+**[Walk through it in your browser](https://vsrikanth05.github.io/japanese-modern-house/)** (desktop or phone, about 18 MB to load)
+
 ![Zen courtyard with a red maple and the lit house behind](renders/01_exterior_hero.png)
 
 | | |
@@ -15,13 +17,14 @@ Built by Claude Opus 5.6 in Claude Code, using Blender 5.2, Tripo and three.js.
 
 ## Walk in the browser
 
-From this folder, in PowerShell:
+Open https://vsrikanth05.github.io/japanese-modern-house/, or run it locally from this folder in PowerShell:
 
 ```powershell
 Start-Process http://localhost:8123/walkthrough.html; python -m http.server 8123 --bind 127.0.0.1 -d exports
 ```
 
 Click to enter. `WASD` or arrows walk, mouse looks, `Shift` walks faster, `1` to `9` jump between places, `Esc` frees the cursor.
+On a phone, drag on the left half to walk and on the right half to look.
 `Ctrl+C` in the terminal stops the server.
 
 ## Walk in Blender

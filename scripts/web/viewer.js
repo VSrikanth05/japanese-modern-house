@@ -99,7 +99,7 @@ function onLoad(g) {
   c2.position.copy(V([13.3, 7.1, 1.6])); renderer.toneMapping = THREE.NoToneMapping; c2.update(renderer, scene); renderer.toneMapping = tm;
   for (const { m } of done.values()) if (m.name === 'mirror') { m.envMap = new THREE.PMREMGenerator(renderer).fromCubemap(rt2.texture).texture; m.envMapIntensity = 1; m.needsUpdate = true; }
   renderer.compile(scene, camera);
-  bar.style.width = '100%'; status.textContent = 'Click anywhere to walk in'; body.classList.add('ready');
+  bar.style.width = '100%'; status.textContent = touch ? 'Tap anywhere to walk in' : 'Click anywhere to walk in'; body.classList.add('ready');
   window.__ready = true;
 }
 
@@ -135,12 +135,13 @@ function go(i) {
   const [, p, t] = ROOMS[i]; [P.x, P.y] = p; P.z = floorAt(...p); P.eye = P.z + EYE; P.vx = P.vy = 0;
   [P.yaw, P.pitch] = look([...p, P.eye], t); mark(i);
 }
-function mark(i) { [...nav.children].forEach((b, k) => b.classList.toggle('on', k === i)); }
+let marked = -2;
+function mark(i) { if (i === marked) return; marked = i; [...nav.children].forEach((b, k) => b.classList.toggle('on', k === i)); const b = nav.children[i]; if (b && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }
 const TAG = { genkan: 0, living: 1, tatami: 2, bedroom: 3, bath: 4, garden: 5, engawa: 5 };
 function where() { let best = null; for (const f of floors) if (P.x >= f[0] && P.x <= f[2] && P.y >= f[1] && P.y <= f[3] && (!best || f[4] > best[4])) best = f; if (!best) return -1; if (Math.hypot(P.x - 21.9, P.y - 11.9) < 3.6) return 8; if (P.y < -6.5 && Math.abs(P.x - 1.4) < 4) return 6; return best[5] === 'pool' ? 7 : TAG[best[5]] ?? -1; }
 
 const keys = new Set(), touch = matchMedia('(pointer:coarse)').matches, el = renderer.domElement;
-const lock = () => { body.classList.add('walking'); $('#intro').classList.add('hide'); try { const p = el.requestPointerLock?.(); p?.catch?.(() => {}); } catch {} };
+const lock = () => { body.classList.add('walking'); $('#intro').classList.add('hide'); if (touch) return; try { const p = el.requestPointerLock?.(); p?.catch?.(() => {}); } catch {} };
 $('#intro').onclick = () => { if (body.classList.contains('ready')) lock(); };
 el.addEventListener('click', () => { if (body.classList.contains('ready') && !dragged) lock(); });
 document.addEventListener('pointerlockchange', () => { const on = document.pointerLockElement === el; body.classList.toggle('walking', on); body.classList.toggle('paused', !on); if (!on) keys.clear(); });

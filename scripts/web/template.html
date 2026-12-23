@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Japanese Modern House Walkthrough</title>
+<meta name="description" content="Walk through a Japanese modern house in your browser: tatami room, hinoki bath, Zen garden, pool and campfire.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://vsrikanth05.github.io/japanese-modern-house/"><meta property="og:title" content="Walk through a Japanese modern house">
+<meta property="og:description" content="Tatami room, hinoki bath, Zen garden, pool and campfire. Runs in your browser, on desktop or phone."><meta property="og:image" content="https://vsrikanth05.github.io/japanese-modern-house/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --ink:#1d1a17; --paper:#f3ece0; --line:rgba(243,236,224,.28); --cedar:#c98b54; }
   * { box-sizing:border-box; margin:0 }
@@ -23,6 +27,9 @@
   nav small { opacity:.6; margin-right:6px; font-size:12px }
   #hud { text-shadow:0 0 4px rgba(0,0,0,.8); position:fixed; right:14px; top:12px; font-size:13px; font-variant-numeric:tabular-nums; color:#e9e0d1; text-shadow:0 1px 3px #000a; opacity:0 } body.ready #hud { opacity:.85 }
   #dot { position:fixed; left:50%; top:50%; width:5px; height:5px; margin:-2.5px; border-radius:50%; background:#fffc; box-shadow:0 0 3px #0008; opacity:0 } body.walking #dot { opacity:.7 }
+  .touch { display:none } canvas, nav, #intro { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none }
+  @media (pointer:coarse) { .mouse { display:none } .touch { display:inline } #dot { display:none } nav button { padding:11px 13px } nav small { display:none } }
+  @media (max-width:760px) { nav { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; scrollbar-width:none; bottom:max(14px,env(safe-area-inset-bottom)) } }
   @media (prefers-reduced-motion:reduce) { * { transition:none!important } }
 </style>
 </head>
@@ -31,7 +38,7 @@
 <div id="intro">
   <h1>Japanese Modern House</h1>
   <p id="status">Loading the house…</p><div id="bar"><i></i></div>
-  <div class="keys"><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> walk</span><span>Mouse to look</span><span><kbd>Shift</kbd> walk faster</span><span><kbd>1</kbd> to <kbd>9</kbd> jump to a place</span><span><kbd>Esc</kbd> free the cursor</span></div>
+  <div class="keys"><span class="touch">Drag on the left to walk</span><span class="touch">Drag on the right to look</span><span class="touch">Use the buttons to jump to a place</span><span class="mouse"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> walk</span><span class="mouse">Mouse to look</span><span class="mouse"><kbd>Shift</kbd> walk faster</span><span class="mouse"><kbd>1</kbd> to <kbd>9</kbd> jump to a place</span><span class="mouse"><kbd>Esc</kbd> free the cursor</span></div>
 </div>
 <nav aria-label="Rooms"></nav>
 <script>/*BUNDLE*/</script>
