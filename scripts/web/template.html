@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japanese Modern House Walkthrough</title>
+<style>
+  :root { --ink:#1d1a17; --paper:#f3ece0; --line:rgba(243,236,224,.28); --cedar:#c98b54; }
+  * { box-sizing:border-box; margin:0 }
+  html,body { height:100%; background:var(--ink); color:var(--paper); font:15px/1.5 "Hiragino Sans","Yu Gothic UI","Segoe UI",system-ui,sans-serif; overflow:hidden }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none }
+  #intro { position:fixed; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(20px,5vw,64px); background:linear-gradient(0deg,rgba(20,17,14,.86),rgba(20,17,14,.18) 62%,transparent); cursor:pointer; transition:opacity .35s }
+  #intro.hide { opacity:0; pointer-events:none }
+  h1 { font:400 clamp(30px,5vw,58px)/1.08 "Hiragino Mincho ProN","Yu Mincho",Georgia,serif; letter-spacing:-.01em; text-wrap:balance }
+  #status { margin-top:14px; font-size:17px }
+  #bar { width:min(340px,70vw); height:2px; background:var(--line); margin-top:14px } #bar i { display:block; height:100%; width:0; background:var(--cedar) }
+  .keys { margin-top:22px; display:flex; flex-wrap:wrap; gap:6px 22px; color:#d9cfbf; font-size:14px }
+  kbd { font:inherit; border:1px solid var(--line); border-radius:3px; padding:0 6px; color:var(--paper) }
+  nav { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); display:flex; flex-wrap:wrap; justify-content:center; gap:4px; padding:5px; background:rgba(24,21,18,.78); border-radius:6px; opacity:0; pointer-events:none; transition:opacity .3s; width:max-content; max-width:calc(100vw - 20px) }
+  body.ready.walking nav, body.ready.paused nav { opacity:1; pointer-events:auto }
+  nav button { font:inherit; font-size:14px; color:var(--paper); background:none; border:0; border-radius:4px; padding:7px 12px; cursor:pointer; white-space:nowrap }
+  nav button:hover { background:rgba(243,236,224,.12) } nav button:focus-visible { outline:2px solid var(--cedar) } nav button.on { background:var(--cedar); color:var(--ink) }
+  nav small { opacity:.6; margin-right:6px; font-size:12px }
+  #hud { text-shadow:0 0 4px rgba(0,0,0,.8); position:fixed; right:14px; top:12px; font-size:13px; font-variant-numeric:tabular-nums; color:#e9e0d1; text-shadow:0 1px 3px #000a; opacity:0 } body.ready #hud { opacity:.85 }
+  #dot { position:fixed; left:50%; top:50%; width:5px; height:5px; margin:-2.5px; border-radius:50%; background:#fffc; box-shadow:0 0 3px #0008; opacity:0 } body.walking #dot { opacity:.7 }
+  @media (prefers-reduced-motion:reduce) { * { transition:none!important } }
+</style>
+</head>
+<body>
+<div id="dot"></div><div id="hud"></div>
+<div id="intro">
+  <h1>Japanese Modern House</h1>
+  <p id="status">Loading the house…</p><div id="bar"><i></i></div>
+  <div class="keys"><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> walk</span><span>Mouse to look</span><span><kbd>Shift</kbd> walk faster</span><span><kbd>1</kbd> to <kbd>9</kbd> jump to a place</span><span><kbd>Esc</kbd> free the cursor</span></div>
+</div>
+<nav aria-label="Rooms"></nav>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

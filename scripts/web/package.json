@@ -1,0 +1,2 @@
+{ "name": "jmh-walkthrough", "private": true, "type": "module", "scripts": { "build": "node build.mjs" },
+  "dependencies": { "@gltf-transform/core": "^4", "@gltf-transform/extensions": "^4", "@gltf-transform/functions": "^4", "esbuild": "*", "meshoptimizer": "*", "sharp": "*", "three": "*" } }
